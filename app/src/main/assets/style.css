@@ -1,0 +1,198 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #050c0f;
+    color: #eafff7;
+    font-family: Arial, sans-serif;
+    padding-bottom: 85px;
+}
+
+header {
+    background: #091519;
+    padding: 18px;
+    border-bottom: 1px solid #24504a;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span, h1 span {
+    color: #45f3a3;
+}
+
+header small {
+    display: block;
+    margin-top: 5px;
+    color: #52d9e8;
+    font-size: 10px;
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 15px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    background: linear-gradient(140deg,#123333,#0a171b);
+    border: 1px solid #286052;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+.hero small {
+    color: #45f3a3;
+}
+
+p {
+    color: #9cb9b3;
+    line-height: 1.6;
+}
+
+h2 {
+    font-size: 15px;
+    margin-top: 25px;
+    color: #52d9e8;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid #286052;
+    border-radius: 9px;
+    background: #102326;
+    color: #45f3a3;
+    padding: 13px;
+    font-weight: bold;
+}
+
+.hero button {
+    background: #45f3a3;
+    color: #04100b;
+    border: 0;
+    width: 100%;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+}
+
+.grid button {
+    min-height: 65px;
+}
+
+.subject {
+    width: 100%;
+    margin: 6px 0;
+    text-align: left;
+    background: #0d1c20;
+}
+
+.subject b {
+    color: #45f3a3;
+}
+
+.subject small {
+    display: block;
+    margin-top: 5px;
+    color: #9cb9b3;
+}
+
+.back {
+    border: 0;
+    background: none;
+    padding-left: 0;
+}
+
+.chapter, .panel, .question, .lesson {
+    background: #0d1b20;
+    border: 1px solid #214542;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+.chapter {
+    width: 100%;
+    text-align: left;
+}
+
+.lesson h3 {
+    color: #45f3a3;
+}
+
+.term {
+    color: #52d9e8;
+    font-weight: bold;
+}
+
+.definition {
+    padding: 10px;
+    background: #10272a;
+    margin: 10px 0;
+}
+
+.question label {
+    display: block;
+    padding: 12px;
+    margin: 7px 0;
+    background: #10272a;
+    border-radius: 7px;
+}
+
+.question input {
+    accent-color: #45f3a3;
+}
+
+.wide {
+    width: 100%;
+    margin-top: 10px;
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background: #091519;
+    border-top: 1px solid #24504a;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+nav button {
+    border: 0;
+    background: transparent;
+    font-size: 10px;
+}
+
+@media(min-width:650px) {
+    .grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+  }
+  

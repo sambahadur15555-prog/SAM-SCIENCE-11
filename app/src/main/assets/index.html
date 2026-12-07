@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+ content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#050c0f">
+<title>SAM SCIENCE LAB X</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">SAM SCIENCE <span>LAB X</span></div>
+  <small>CLASS XI // SCIENCE TERMINAL</small>
+</header>
+
+<main>
+<section id="home" class="page">
+  <div class="hero">
+    <small>WELCOME TO YOUR SCIENCE LAB</small>
+    <h1>LEARN.<br><span>EXPLORE.</span><br>DISCOVER.</h1>
+    <p>Class XI Science Learning System</p>
+    <button onclick="showPage('subjects')">
+      OPEN SUBJECTS
+    </button>
+  </div>
+
+  <h2>MAIN SUBJECTS</h2>
+  <div id="subjectGrid" class="grid"></div>
+
+  <h2>QUICK ACCESS</h2>
+  <div class="grid">
+    <button onclick="showPage('exam')">QUIZ CENTRE</button>
+    <button onclick="showPage('library')">MY LIBRARY</button>
+    <button onclick="openChatGPT()">ASK CHATGPT</button>
+    <button onclick="openYouTube()">YOUTUBE</button>
+  </div>
+</section>
+
+<section id="subjects" class="page">
+  <button class="back" onclick="showPage('home')">
+    ← HOME
+  </button>
+  <h1>SUBJECT DATABASE</h1>
+  <div id="allSubjects"></div>
+</section>
+
+<section id="chapters" class="page">
+  <button class="back" onclick="showPage('subjects')">
+    ← SUBJECTS
+  </button>
+  <div id="chapterContent"></div>
+</section>
+
+<section id="lesson" class="page">
+  <button class="back" onclick="showPage('chapters')">
+    ← CHAPTERS
+  </button>
+  <div id="lessonContent"></div>
+</section>
+
+<section id="exam" class="page">
+  <button class="back" onclick="showPage('home')">
+    ← HOME
+  </button>
+  <h1>EXAM CENTRE</h1>
+  <div id="examSubjects"></div>
+  <div id="quizArea"></div>
+</section>
+
+<section id="library" class="page">
+  <button class="back" onclick="showPage('home')">
+    ← HOME
+  </button>
+  <h1>MY LIBRARY</h1>
+  <div id="progressList"></div>
+</section>
+</main>
+
+<nav>
+  <button onclick="showPage('home')">HOME</button>
+  <button onclick="showPage('subjects')">SUBJECTS</button>
+  <button onclick="showPage('exam')">EXAM</button>
+  <button onclick="showPage('library')">LIBRARY</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+      </html>
+  

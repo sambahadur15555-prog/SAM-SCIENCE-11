@@ -1,242 +1,249 @@
 
 {
   "Biology": {
-    "symbol": "DNA",
-    "chapters": [
+    "symbol":"BIOLOGY",
+    "sections":["Botany","Zoology"],
+    "chapters":[
       {
-        "title": "The Living World",
-        "topic": "Characteristics of Life",
-        "lesson": "Biology is the scientific study of life. Living organisms show cellular organization, metabolism, growth, reproduction, response to stimuli and adaptation. Biodiversity refers to the variety of living organisms.",
-        "terms": [
-          ["Metabolism", "Chemical reactions inside an organism (जीवभित्रका रासायनिक क्रिया)"],
-          ["Biodiversity", "Variety of living organisms (जैविक विविधता)"],
-          ["Taxonomy", "Science of classification (वर्गीकरण विज्ञान)"]
+        "section":"Botany",
+        "title":"Introduction to Biology",
+        "lesson":"Biology is the scientific study of living organisms. It includes their structure, function, growth, origin, evolution and distribution. Biology helps us understand plants, animals, microorganisms and their interactions.",
+        "terms":[
+          ["Biology","Scientific study of life (जीवविज्ञान)"],
+          ["Botany","Study of plants (वनस्पतिशास्त्र)"],
+          ["Zoology","Study of animals (प्राणीशास्त्र)"],
+          ["Metabolism","Chemical reactions inside living organisms (उपापचय)"]
         ],
-        "quiz": [
-          {
-            "q": "What is the basic structural and functional unit of life?",
-            "o": ["Tissue", "Cell", "Organ", "Organ system"],
-            "a": 1,
-            "why": "The cell is the basic structural and functional unit of life."
-          }
+        "questions":[
+          {"type":"MCQ","q":"What is the scientific study of plants called?","options":["Zoology","Botany","Ecology","Anatomy"],"answer":1,"why":"Botany is the scientific study of plants."},
+          {"type":"SHORT","q":"Define Biology.","answer":"Biology is the scientific study of living organisms."},
+          {"type":"LONG","q":"Explain the importance of Biology.","answer":"Biology helps us understand living organisms, health, agriculture, biodiversity, ecosystems and conservation."}
         ]
       },
       {
-        "title": "Biological Classification",
-        "topic": "Classification of organisms",
-        "lesson": "Biological classification groups organisms according to their similarities, differences and evolutionary relationships. Binomial nomenclature uses two names: genus and species.",
-        "terms": [
-          ["Genus", "Group of closely related species (वंश)"],
-          ["Species", "Basic unit of classification (प्रजाति)"]
+        "section":"Botany",
+        "title":"Floral Diversity",
+        "lesson":"Plant diversity includes different groups of plants with different structural and reproductive features. Classification helps scientists study their relationships and characteristics.",
+        "terms":[
+          ["Diversity","Variety of organisms (विविधता)"],
+          ["Classification","Grouping organisms by shared characteristics (वर्गीकरण)"],
+          ["Flora","Plant life of a region (वनस्पति)"]
         ],
-        "quiz": [
-          {
-            "q": "Binomial nomenclature uses how many names?",
-            "o": ["One", "Two", "Three", "Four"],
-            "a": 1,
-            "why": "It uses genus and specific epithet."
-          }
+        "questions":[
+          {"type":"MCQ","q":"What does flora refer to?","options":["Animal life","Plant life","Microbes only","Non-living things"],"answer":1,"why":"Flora means the plant life of a particular region."},
+          {"type":"SHORT","q":"What is plant diversity?","answer":"Plant diversity is the variety of plant species and groups."},
+          {"type":"LONG","q":"Why is plant classification important?","answer":"It organizes plant diversity, helps identification and shows similarities and differences among plant groups."}
+        ]
+      },
+      {
+        "section":"Zoology",
+        "title":"Faunal Diversity",
+        "lesson":"Animal diversity includes organisms ranging from simple invertebrates to complex vertebrates. Animals can be studied through their body organization, symmetry, body cavity and evolutionary relationships.",
+        "terms":[
+          ["Fauna","Animal life of a region (प्राणी जगत)"],
+          ["Vertebrate","Animal with a backbone (मेरुदण्ड भएको प्राणी)"],
+          ["Invertebrate","Animal without a backbone (मेरुदण्ड नभएको प्राणी)"]
+        ],
+        "questions":[
+          {"type":"MCQ","q":"Which animals possess a backbone?","options":["Invertebrates","Vertebrates","Protozoans","All insects"],"answer":1,"why":"Vertebrates possess a backbone."},
+          {"type":"SHORT","q":"Define fauna.","answer":"Fauna refers to the animal life of a particular region."},
+          {"type":"LONG","q":"Differentiate vertebrates and invertebrates.","answer":"Vertebrates possess a backbone, whereas invertebrates do not possess a backbone."}
         ]
       }
     ]
   },
-  "Chemistry": {
-    "symbol": "CHEM",
-    "chapters": [
+  "Physics":{
+    "symbol":"PHYSICS",
+    "chapters":[
       {
-        "title": "Basic Concepts of Chemistry",
-        "topic": "Matter and Mole",
-        "lesson": "Chemistry is the study of matter, its composition, properties and transformations. One mole contains approximately 6.022 × 10²³ elementary entities.",
-        "terms": [
-          ["Matter", "Anything having mass and volume (पदार्थ)"],
-          ["Mole", "SI unit of amount of substance (मोल)"],
-          ["Atom", "Smallest unit retaining chemical identity (परमाणु)"]
+        "title":"Physical Quantities and Measurement",
+        "lesson":"Physics studies matter, energy, motion and interactions. Physical quantities are expressed using numerical values and units. The SI system provides internationally accepted units.",
+        "terms":[
+          ["Scalar","Quantity with magnitude only (अदिश)"],
+          ["Vector","Quantity with magnitude and direction (सदिश)"],
+          ["SI","International System of Units (अन्तर्राष्ट्रिय एकाइ प्रणाली)"]
         ],
-        "quiz": [
-          {
-            "q": "What is the SI unit of amount of substance?",
-            "o": ["Kilogram", "Mole", "Metre", "Second"],
-            "a": 1,
-            "why": "Mole is the SI unit of amount of substance."
-          }
+        "questions":[
+          {"type":"MCQ","q":"Which is a vector quantity?","options":["Mass","Time","Displacement","Temperature"],"answer":2,"why":"Displacement has magnitude and direction."},
+          {"type":"SHORT","q":"Define physical quantity.","answer":"A physical quantity is a measurable property expressed by a numerical value and a unit."},
+          {"type":"LONG","q":"Differentiate scalar and vector quantities with examples.","answer":"Scalar quantities have magnitude only, such as mass and time. Vector quantities have magnitude and direction, such as force and displacement."}
         ]
       },
       {
-        "title": "Atomic Structure",
-        "topic": "Subatomic particles",
-        "lesson": "An atom contains protons, neutrons and electrons. Protons are positive, electrons are negative and neutrons are electrically neutral. Atomic number equals the number of protons.",
-        "terms": [
-          ["Proton", "Positively charged particle (धनात्मक कण)"],
-          ["Electron", "Negatively charged particle (ऋणात्मक कण)"],
-          ["Neutron", "Electrically neutral particle (उदासीन कण)"]
+        "title":"Vectors",
+        "lesson":"A vector is a quantity having both magnitude and direction. Vectors can be represented by directed line segments and combined using vector addition.",
+        "terms":[
+          ["Magnitude","Size of a vector (परिमाण)"],
+          ["Resultant","Single vector equivalent to two or more vectors (परिणामी सदिश)"],
+          ["Resolution","Breaking a vector into components (सदिशको अवयवमा विभाजन)"]
         ],
-        "quiz": [
-          {
-            "q": "Which particle has a negative charge?",
-            "o": ["Proton", "Neutron", "Electron", "Nucleus"],
-            "a": 2,
-            "why": "Electrons carry a negative charge."
-          }
+        "questions":[
+          {"type":"MCQ","q":"Which is a vector?","options":["Speed","Distance","Force","Mass"],"answer":2,"why":"Force has magnitude and direction."},
+          {"type":"SHORT","q":"What is a resultant vector?","answer":"It is the single vector equal to the combined effect of two or more vectors."},
+          {"type":"LONG","q":"Explain vector resolution.","answer":"Vector resolution is the process of expressing a vector as components along selected directions, commonly perpendicular axes."}
+        ]
+      },
+      {
+        "title":"Kinematics",
+        "lesson":"Kinematics describes motion without considering the forces causing it. Displacement, velocity and acceleration are important quantities used to describe motion.",
+        "terms":[
+          ["Displacement","Change in position with direction (विस्थापन)"],
+          ["Velocity","Rate of change of displacement (वेग)"],
+          ["Acceleration","Rate of change of velocity (प्रवेग)"]
+        ],
+        "questions":[
+          {"type":"MCQ","q":"What is the SI unit of acceleration?","options":["m","m/s","m/s²","km"],"answer":2,"why":"Acceleration is measured in metres per second squared."},
+          {"type":"SHORT","q":"Define velocity.","answer":"Velocity is the rate of change of displacement with time."},
+          {"type":"LONG","q":"Explain the difference between distance and displacement.","answer":"Distance is the total path length travelled and is scalar. Displacement is the change in position in a specified direction and is vector."}
         ]
       }
     ]
   },
-  "Physics": {
-    "symbol": "ATOM",
-    "chapters": [
+  "Chemistry":{
+    "symbol":"CHEMISTRY",
+    "chapters":[
       {
-        "title": "Physical Quantities and Measurement",
-        "topic": "Units and measurement",
-        "lesson": "Physics studies matter, energy, motion and interactions. A physical quantity is expressed by a numerical value and a unit. Length, mass and time are fundamental quantities.",
-        "terms": [
-          ["Scalar", "Quantity with magnitude only (अदिश राशि)"],
-          ["Vector", "Quantity with magnitude and direction (सदिश राशि)"],
-          ["SI", "International System of Units (अन्तर्राष्ट्रिय एकाइ प्रणाली)"]
+        "title":"Foundation and Fundamentals",
+        "lesson":"Chemistry is the study of matter, its composition, properties and transformations. Matter can be classified according to its physical and chemical characteristics.",
+        "terms":[
+          ["Matter","Anything having mass and volume (पदार्थ)"],
+          ["Element","Pure substance consisting of one kind of atom (तत्व)"],
+          ["Compound","Substance containing chemically combined elements (यौगिक)"]
         ],
-        "quiz": [
-          {
-            "q": "Which is a vector quantity?",
-            "o": ["Mass", "Time", "Displacement", "Temperature"],
-            "a": 2,
-            "why": "Displacement has magnitude and direction."
-          }
+        "questions":[
+          {"type":"MCQ","q":"Which is a pure substance?","options":["Air","Soil","Copper","Milk"],"answer":2,"why":"Copper is an element."},
+          {"type":"SHORT","q":"Define matter.","answer":"Matter is anything that has mass and occupies space."},
+          {"type":"LONG","q":"Differentiate elements and compounds.","answer":"An element contains one type of atom, while a compound contains two or more elements chemically combined in a fixed proportion."}
         ]
       },
       {
-        "title": "Vectors",
-        "topic": "Magnitude and direction",
-        "lesson": "A vector has both magnitude and direction. Displacement, velocity, acceleration and force are examples of vector quantities.",
-        "terms": [
-          ["Magnitude", "Size of a quantity (परिमाण)"],
-          ["Direction", "Orientation of a vector (दिशा)"]
+        "title":"Stoichiometry",
+        "lesson":"Stoichiometry deals with quantitative relationships between reactants and products in chemical reactions. The mole is the SI unit for amount of substance.",
+        "terms":[
+          ["Mole","SI unit of amount of substance (मोल)"],
+          ["Molar mass","Mass of one mole of a substance (मोलर द्रव्यमान)"],
+          ["Avogadro constant","Approximately 6.022 × 10²³ entities per mole"]
         ],
-        "quiz": [
-          {
-            "q": "Which quantity is scalar?",
-            "o": ["Force", "Velocity", "Acceleration", "Mass"],
-            "a": 3,
-            "why": "Mass has magnitude only."
-          }
+        "questions":[
+          {"type":"MCQ","q":"One mole contains approximately how many entities?","options":["6.022 × 10²³","6.022 × 10²","3.14","9.8"],"answer":0,"why":"This is the Avogadro constant."},
+          {"type":"SHORT","q":"Define molar mass.","answer":"Molar mass is the mass of one mole of a substance."},
+          {"type":"LONG","q":"Explain the mole concept.","answer":"The mole connects the microscopic number of particles with measurable amounts of substances. One mole contains approximately 6.022 × 10²³ entities."}
+        ]
+      },
+      {
+        "title":"Atomic Structure",
+        "lesson":"Atoms contain a nucleus made of protons and neutrons, with electrons occupying regions around the nucleus. Atomic number is the number of protons.",
+        "terms":[
+          ["Proton","Positively charged particle (धनात्मक कण)"],
+          ["Neutron","Neutral particle (उदासीन कण)"],
+          ["Electron","Negatively charged particle (ऋणात्मक कण)"]
+        ],
+        "questions":[
+          {"type":"MCQ","q":"Which particle has a negative charge?","options":["Proton","Neutron","Electron","Nucleus"],"answer":2,"why":"An electron carries a negative charge."},
+          {"type":"SHORT","q":"Define atomic number.","answer":"Atomic number is the number of protons in the nucleus of an atom."},
+          {"type":"LONG","q":"Describe the basic structure of an atom.","answer":"An atom contains a small nucleus of protons and neutrons, with electrons occupying regions around the nucleus."}
         ]
       }
     ]
   },
-  "Mathematics": {
-    "symbol": "MATH",
-    "chapters": [
+  "Mathematics":{
+    "symbol":"MATHEMATICS",
+    "chapters":[
       {
-        "title": "Algebraic Expressions",
-        "topic": "Variables and coefficients",
-        "lesson": "An algebraic expression combines variables, constants and mathematical operations. A coefficient is the numerical factor of a variable.",
-        "terms": [
-          ["Variable", "Symbol representing a number (चल)"],
-          ["Coefficient", "Numerical factor (गुणांक)"]
+        "title":"Algebra",
+        "lesson":"Algebra uses variables, constants and mathematical operations to express relationships and solve problems.",
+        "terms":[
+          ["Variable","Symbol representing a value (चल)"],
+          ["Coefficient","Numerical factor of a variable (गुणांक)"],
+          ["Equation","Mathematical statement of equality (समीकरण)"]
         ],
-        "quiz": [
-          {
-            "q": "In 7x, what is the coefficient of x?",
-            "o": ["x", "7", "0", "7x"],
-            "a": 1,
-            "why": "7 is the numerical factor multiplying x."
-          }
+        "questions":[
+          {"type":"MCQ","q":"What is the coefficient of x in 7x?","options":["x","7","0","7x"],"answer":1,"why":"The numerical factor of x is 7."},
+          {"type":"SHORT","q":"What is a variable?","answer":"A variable is a symbol representing an unknown or changing value."},
+          {"type":"LONG","q":"Explain the role of algebra in mathematics.","answer":"Algebra represents relationships using symbols and helps solve equations and mathematical problems."}
         ]
       },
       {
-        "title": "Trigonometry",
-        "topic": "Trigonometric ratios",
-        "lesson": "Trigonometry studies relationships between angles and sides of triangles. In a right triangle, sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse and tan θ = opposite/adjacent.",
-        "terms": [
-          ["Hypotenuse", "Longest side of a right triangle (कर्ण)"],
-          ["Adjacent", "Side next to the angle (आसन्न भुजा)"]
+        "title":"Trigonometry",
+        "lesson":"Trigonometry studies relationships between angles and sides of triangles. In a right triangle, sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse and tan θ = opposite/adjacent.",
+        "terms":[
+          ["Hypotenuse","Longest side of a right triangle (कर्ण)"],
+          ["Adjacent","Side next to the angle (आसन्न भुजा)"],
+          ["Opposite","Side opposite the angle (विपरीत भुजा)"]
         ],
-        "quiz": [
-          {
-            "q": "What is sin θ?",
-            "o": ["Adjacent/Hypotenuse", "Opposite/Hypotenuse", "Opposite/Adjacent", "Hypotenuse/Opposite"],
-            "a": 1,
-            "why": "Sine is opposite divided by hypotenuse."
-          }
+        "questions":[
+          {"type":"MCQ","q":"What is sin θ?","options":["Adjacent/Hypotenuse","Opposite/Hypotenuse","Opposite/Adjacent","Hypotenuse/Opposite"],"answer":1,"why":"Sine is opposite divided by hypotenuse."},
+          {"type":"SHORT","q":"Define tangent ratio.","answer":"tan θ is the ratio of the opposite side to the adjacent side in a right triangle."},
+          {"type":"LONG","q":"Explain the three basic trigonometric ratios.","answer":"Sine is opposite over hypotenuse, cosine is adjacent over hypotenuse and tangent is opposite over adjacent."}
         ]
       }
     ]
   },
-  "English": {
-    "symbol": "ENG",
-    "chapters": [
+  "English":{
+    "symbol":"ENGLISH",
+    "chapters":[
       {
-        "title": "Reading Comprehension",
-        "topic": "Understanding texts",
-        "lesson": "Reading comprehension is the ability to understand and interpret a written passage. Identify the main idea, supporting details, tone and author's purpose.",
-        "terms": [
-          ["Inference", "Conclusion based on evidence (प्रमाणका आधारमा निष्कर्ष)"],
-          ["Main idea", "Central point of a passage (मुख्य विचार)"]
+        "title":"Reading Comprehension",
+        "lesson":"Reading comprehension involves understanding the main idea, supporting details, vocabulary, tone and purpose of a text.",
+        "terms":[
+          ["Inference","Conclusion based on evidence (निहित अर्थ)"],
+          ["Main idea","Central point of a text (मुख्य विचार)"],
+          ["Context","Situation surrounding a word or statement (सन्दर्भ)"]
         ],
-        "quiz": [
-          {
-            "q": "What is the central point of a passage called?",
-            "o": ["Footnote", "Main idea", "Punctuation", "Appendix"],
-            "a": 1,
-            "why": "The main idea expresses what a passage is mainly about."
-          }
+        "questions":[
+          {"type":"MCQ","q":"What is the central point of a passage called?","options":["Appendix","Main idea","Footnote","Index"],"answer":1,"why":"The main idea expresses the central point."},
+          {"type":"SHORT","q":"What is an inference?","answer":"An inference is a conclusion drawn from evidence and reasoning."},
+          {"type":"LONG","q":"Explain the importance of reading comprehension.","answer":"It helps readers understand ideas, identify evidence, interpret vocabulary and evaluate the author's purpose."}
         ]
       },
       {
-        "title": "Grammar Foundations",
-        "topic": "Parts of speech",
-        "lesson": "Nouns name people, places and things. Verbs express actions or states. Adjectives describe nouns and adverbs modify verbs, adjectives or other adverbs.",
-        "terms": [
-          ["Noun", "Naming word (नाम जनाउने शब्द)"],
-          ["Verb", "Action or state word (क्रिया)"]
+        "title":"Grammar and Writing",
+        "lesson":"Grammar provides rules for correct language use. Writing skills include organizing ideas, constructing sentences and communicating clearly.",
+        "terms":[
+          ["Noun","Naming word (नाम जनाउने शब्द)"],
+          ["Verb","Action or state word (क्रिया)"],
+          ["Adjective","Word describing a noun (विशेषण)"]
         ],
-        "quiz": [
-          {
-            "q": "Identify the verb in 'Birds fly'.",
-            "o": ["Birds", "Fly", "The", "Blue"],
-            "a": 1,
-            "why": "Fly expresses an action."
-          }
+        "questions":[
+          {"type":"MCQ","q":"Identify the verb in 'Birds fly'.","options":["Birds","Fly","Blue","The"],"answer":1,"why":"Fly expresses an action."},
+          {"type":"SHORT","q":"What is a noun?","answer":"A noun is a word that names a person, place, thing or idea."},
+          {"type":"LONG","q":"Explain the importance of grammar in communication.","answer":"Grammar helps people organize words and sentences accurately and communicate ideas clearly."}
         ]
       }
     ]
   },
-  "Nepali": {
-    "symbol": "अ",
-    "chapters": [
+  "Nepali":{
+    "symbol":"नेपाली",
+    "chapters":[
       {
-        "title": "भाषा र व्याकरण",
-        "topic": "भाषाको परिचय",
-        "lesson": "भाषा विचार, भावना र सूचना आदानप्रदान गर्ने माध्यम हो। व्याकरणले भाषालाई शुद्ध, स्पष्ट र व्यवस्थित रूपमा प्रयोग गर्न सहयोग गर्छ।",
-        "terms": [
-          ["व्याकरण", "भाषालाई शुद्ध रूपमा प्रयोग गर्ने नियमहरूको अध्ययन"],
-          ["वर्ण", "भाषाको सबैभन्दा सानो ध्वनि एकाइ"]
+        "title":"भाषा र व्याकरण",
+        "lesson":"भाषा विचार, भावना र सूचना आदानप्रदान गर्ने माध्यम हो। व्याकरणले भाषाको शुद्ध र व्यवस्थित प्रयोग गर्न सहयोग गर्छ।",
+        "terms":[
+          ["व्याकरण","भाषाका नियमहरूको अध्ययन"],
+          ["वर्ण","भाषाको सबैभन्दा सानो ध्वनि एकाइ"],
+          ["शब्द","अर्थ दिने वर्ण वा वर्णसमूह"]
         ],
-        "quiz": [
-          {
-            "q": "भाषाको शुद्ध प्रयोगसम्बन्धी नियमहरूको अध्ययनलाई के भनिन्छ?",
-            "o": ["साहित्य", "व्याकरण", "इतिहास", "भूगोल"],
-            "a": 1,
-            "why": "व्याकरणले भाषाको शुद्ध प्रयोगका नियम बताउँछ।"
-          }
+        "questions":[
+          {"type":"MCQ","q":"भाषाको शुद्ध प्रयोगसम्बन्धी नियमको अध्ययनलाई के भनिन्छ?","options":["इतिहास","व्याकरण","भूगोल","साहित्य"],"answer":1,"why":"व्याकरणले भाषाको शुद्ध प्रयोगका नियम बताउँछ।"},
+          {"type":"SHORT","q":"भाषा भनेको के हो?","answer":"विचार, भावना र सूचना आदानप्रदान गर्ने माध्यमलाई भाषा भनिन्छ।"},
+          {"type":"LONG","q":"व्याकरणको महत्त्व लेख्नुहोस्।","answer":"व्याकरणले भाषा शुद्ध, स्पष्ट र व्यवस्थित बनाउन सहयोग गर्छ।"}
         ]
       },
       {
-        "title": "पठन बोध",
-        "topic": "पाठको अर्थ र भाव",
-        "lesson": "पठन बोध भनेको पढिएको सामग्रीको अर्थ, मुख्य विचार, उद्देश्य र भाव बुझ्ने क्षमता हो।",
-        "terms": [
-          ["मुख्य भाव", "पाठको केन्द्रीय विचार"],
-          ["सन्दर्भ", "शब्द वा भनाइको वरिपरिको प्रसङ्ग"]
+        "title":"पठन बोध",
+        "lesson":"पठन बोध भनेको पढिएको सामग्रीको अर्थ, मुख्य विचार, उद्देश्य र भाव बुझ्ने क्षमता हो।",
+        "terms":[
+          ["मुख्य भाव","पाठको केन्द्रीय विचार"],
+          ["सन्दर्भ","शब्द वा भनाइको वरिपरिको प्रसङ्ग"],
+          ["निष्कर्ष","विचार वा प्रमाणबाट प्राप्त अन्तिम धारणा"]
         ],
-        "quiz": [
-          {
-            "q": "पाठको केन्द्रीय विचारलाई के भनिन्छ?",
-            "o": ["मुख्य भाव", "विराम", "अक्षर", "मात्रा"],
-            "a": 0,
-            "why": "मुख्य भावले पाठको केन्द्रीय सन्देश जनाउँछ।"
-          }
+        "questions":[
+          {"type":"MCQ","q":"पाठको केन्द्रीय विचारलाई के भनिन्छ?","options":["मुख्य भाव","विराम","अक्षर","मात्रा"],"answer":0,"why":"मुख्य भावले पाठको केन्द्रीय सन्देश जनाउँछ।"},
+          {"type":"SHORT","q":"पठन बोध भनेको के हो?","answer":"पढिएको सामग्रीको अर्थ र भाव बुझ्ने क्षमतालाई पठन बोध भनिन्छ।"},
+          {"type":"LONG","q":"पठन बोधको महत्त्व लेख्नुहोस्।","answer":"यसले पाठको अर्थ, मुख्य विचार, उद्देश्य र सन्देश बुझ्न सहयोग गर्छ।"}
         ]
       }
     ]
   }
-          }
-    
+      }
+          

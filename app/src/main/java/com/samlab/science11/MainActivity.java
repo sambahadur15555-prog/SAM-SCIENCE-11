@@ -4,57 +4,54 @@ package com.samlab.science11;
 import android.app.Activity;
 import android.os.Bundle;
 import android.graphics.Color;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import android.webkit.WebChromeClient;
-import android.webkit.JavascriptInterface;
-import android.content.Intent;
+import android.webkit.*;
+import android.content.*;
+import android.database.*;
+import android.database.sqlite.*;
+import android.app.DownloadManager;
 import android.net.Uri;
+import android.os.Environment;
 import android.widget.Toast;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteOpenHelper;
-import android.content.Context;
-import android.content.ContentValues;
-import android.database.Cursor;
-import android.content.res.AssetManager;
-
-import java.io.InputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
+import java.io.*;
 
 public class MainActivity extends Activity {
 
     WebView web;
-    DB database;
+    Database database;
 
     @Override
-    public void onCreate(Bundle saved) {
-        super.onCreate(saved);
+    public void onCreate(Bundle state) {
+        super.onCreate(state);
 
         getWindow().setStatusBarColor(Color.rgb(5,12,15));
         getWindow().setNavigationBarColor(Color.rgb(5,12,15));
 
-        database = new DB(this);
+        database = new Database(this);
 
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(5,12,15));
 
-        web.getSettings().setJavaScriptEnabled(true);
-        web.getSettings().setDomStorageEnabled(true);
-        web.getSettings().setAllowFileAccess(true);
+        WebSettings settings = web.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(true);
+        settings.setAllowContentAccess(true);
 
         web.addJavascriptInterface(new Bridge(), "SamNative");
+
         web.setWebChromeClient(new WebChromeClient());
 
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(
-                WebView view, String url) {
+                WebView view, WebResourceRequest request) {
 
-                if (url.startsWith("https://") ||
-                    url.startsWith("http://")) {
-                    openExternal(url);
+                Uri uri = request.getUrl();
+                String scheme = uri.getScheme();
+
+                if ("https".equals(scheme) ||
+                    "http".equals(scheme)) {
+                    openExternal(uri.toString());
                     return true;
                 }
                 return false;
@@ -68,48 +65,96 @@ public class MainActivity extends Activity {
     public class Bridge {
 
         @JavascriptInterface
-        public String getContent() {
-            try {
-                AssetManager assets = getAssets();
-                InputStream input =
-                    assets.open("content.json");
+        public String getAsset(String name) {
+            if (name == null ||
+                name.contains("..") ||
+                name.contains("/") ||
+                name.contains("\\")) {
+                return "";
+            }
 
-                ByteArrayOutputStream output =
-                    new ByteArrayOutputStream();
+            try (InputStream input = getAssets().open(name);
+                 ByteArrayOutputStream output =
+                    new ByteArrayOutputStream()) {
 
                 byte[] buffer = new byte[4096];
-                int length;
+                int n;
 
-                while ((length = input.read(buffer)) != -1) {
-                    output.write(buffer, 0, length);
+                while ((n = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, n);
                 }
-
-                input.close();
 
                 return output.toString("UTF-8");
 
-            } catch (IOException e) {
+            } catch (Exception e) {
                 return "";
             }
         }
 
         @JavascriptInterface
-        public void save(String key, int value) {
-            database.saveValue(key, value);
+        public void save(String key, String value) {
+            database.save(key, value);
         }
 
         @JavascriptInterface
-        public int load(String key) {
-            return database.loadValue(key);
+        public String load(String key) {
+            return database.load(key);
         }
 
         @JavascriptInterface
         public void openUrl(String url) {
             if (url != null &&
-                (url.startsWith("https://") ||
-                 url.startsWith("http://"))) {
+                url.startsWith("https://")) {
                 runOnUiThread(() -> openExternal(url));
             }
+        }
+
+        @JavascriptInterface
+        public void download(String url, String filename) {
+            if (url == null ||
+                !url.startsWith("https://") ||
+                filename == null ||
+                filename.contains("/") ||
+                filename.contains("\\")) {
+                return;
+            }
+
+            runOnUiThread(() -> {
+                try {
+                    DownloadManager.Request request =
+                        new DownloadManager.Request(Uri.parse(url));
+
+                    request.setTitle(filename);
+                    request.setDescription("SAM SCIENCE LIBRARY");
+                    request.setNotificationVisibility(
+                        DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED
+                    );
+                    request.setDestinationInExternalPublicDir(
+                        Environment.DIRECTORY_DOWNLOADS,
+                        "SAM-SCIENCE/" + filename
+                    );
+
+                    DownloadManager manager =
+                        (DownloadManager)getSystemService(
+                            DOWNLOAD_SERVICE
+                        );
+
+                    manager.enqueue(request);
+
+                    Toast.makeText(
+                        MainActivity.this,
+                        "Download started",
+                        Toast.LENGTH_SHORT
+                    ).show();
+
+                } catch (Exception e) {
+                    Toast.makeText(
+                        MainActivity.this,
+                        "Download failed",
+                        Toast.LENGTH_SHORT
+                    ).show();
+                }
+            });
         }
     }
 
@@ -120,7 +165,6 @@ public class MainActivity extends Activity {
                 Uri.parse(url)
             );
             startActivity(intent);
-
         } catch (Exception e) {
             Toast.makeText(this,
                 "Unable to open link",
@@ -128,67 +172,63 @@ public class MainActivity extends Activity {
         }
     }
 
-    @Override
-    public void onBackPressed() {
-        if (web != null) {
-            web.evaluateJavascript(
-                "window.samGoBack && window.samGoBack()",
-                null
-            );
-        } else {
-            super.onBackPressed();
-        }
-    }
+    static class Database extends SQLiteOpenHelper {
 
-    static class DB extends SQLiteOpenHelper {
-
-        DB(Context context) {
-            super(context, "science11.db", null, 1);
+        Database(Context context) {
+            super(context, "sam_science_11.db", null, 1);
         }
 
         @Override
         public void onCreate(SQLiteDatabase db) {
             db.execSQL(
-                "CREATE TABLE progress (" +
-                "k TEXT PRIMARY KEY, " +
-                "v INTEGER NOT NULL)"
+                "CREATE TABLE records (" +
+                "record_key TEXT PRIMARY KEY," +
+                "record_value TEXT NOT NULL)"
             );
         }
 
         @Override
         public void onUpgrade(
-            SQLiteDatabase db,
-            int oldVersion,
-            int newVersion) {
+            SQLiteDatabase db, int oldVersion, int newVersion) {
         }
 
-        synchronized void saveValue(
-            String key, int value) {
-
-            ContentValues cv = new ContentValues();
-            cv.put("k", key);
-            cv.put("v", value);
+        synchronized void save(String key, String value) {
+            ContentValues values = new ContentValues();
+            values.put("record_key", key);
+            values.put("record_value", value);
 
             getWritableDatabase().insertWithOnConflict(
-                "progress",
+                "records",
                 null,
-                cv,
+                values,
                 SQLiteDatabase.CONFLICT_REPLACE
             );
         }
 
-        synchronized int loadValue(String key) {
-
-            Cursor c = getReadableDatabase().rawQuery(
-                "SELECT v FROM progress WHERE k=?",
-                new String[]{key}
+        synchronized String load(String key) {
+            Cursor cursor = getReadableDatabase().query(
+                "records",
+                new String[]{"record_value"},
+                "record_key=?",
+                new String[]{key},
+                null, null, null
             );
 
             try {
-                return c.moveToFirst() ? c.getInt(0) : 0;
+                return cursor.moveToFirst()
+                    ? cursor.getString(0) : "";
             } finally {
-                c.close();
+                cursor.close();
             }
         }
     }
-}
+
+    @Override
+    public void onBackPressed() {
+        web.evaluateJavascript(
+            "window.samGoBack && window.samGoBack()",
+            null
+        );
+    }
+                               }
+                        

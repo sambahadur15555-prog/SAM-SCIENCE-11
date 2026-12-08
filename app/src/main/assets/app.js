@@ -1,15 +1,20 @@
 
+"use strict";
+
 let DB = {};
+let ROUTINE = {};
+let RESOURCES = {};
 let currentSubject = "";
 let currentChapter = 0;
 let questions = [];
 let questionIndex = 0;
 let score = 0;
+let answered = 0;
 
-const subjects = [
+const SUBJECTS = [
     "Biology",
-    "Chemistry",
     "Physics",
+    "Chemistry",
     "Mathematics",
     "English",
     "Nepali"
@@ -17,114 +22,123 @@ const subjects = [
 
 const $ = id => document.getElementById(id);
 
-
-async function init() {
+function save(key,value) {
+    const v = String(value);
     try {
-        let rawData;
-
-        if (window.SamNative) {
-            rawData = SamNative.getContent();
-        } else {
-            const response = await fetch("content.json");
-
-            if (!response.ok) {
-                throw new Error("HTTP " + response.status);
-            }
-
-            rawData = await response.text();
-        }
-
-        if (!rawData) {
-            throw new Error("Empty learning database");
-        }
-
-        DB = JSON.parse(rawData);
-
-        renderSubjects();
-        renderExam();
-        renderProgress();
-
-        console.log("SAM SCIENCE DATABASE LOADED");
-
-    } catch (error) {
-        console.error("Database error:", error);
-
-        document.body.innerHTML = `
-            <div style="
-                background:#050c0f;
-                color:#ff7777;
-                padding:25px;
-                font-family:Arial;
-            ">
-                <h2>DATABASE ERROR</h2>
-                <p>${String(error.message)}</p>
-                <p>Check content.json and rebuild the APK.</p>
-            </div>
-        `;
-    }
-}
-
-
-function save(key, value) {
-    try {
-        if (window.SamNative) {
-            SamNative.save(key, Number(value));
-        } else {
-            localStorage.setItem(key, String(value));
-        }
-    } catch (e) {
-        localStorage.setItem(key, String(value));
+        if (window.SamNative) SamNative.save(key,v);
+        else localStorage.setItem(key,v);
+    } catch(e) {
+        localStorage.setItem(key,v);
     }
 }
 
 function read(key) {
     try {
         if (window.SamNative) {
-            return SamNative.load(key);
+            return SamNative.load(key) || "";
         }
-        return Number(localStorage.getItem(key) || 0);
-    } catch (e) {
-        return Number(localStorage.getItem(key) || 0);
+        return localStorage.getItem(key) || "";
+    } catch(e) {
+        return localStorage.getItem(key) || "";
     }
 }
 
+function asset(name) {
+    if (window.SamNative) {
+        return SamNative.getAsset(name);
+    }
+    return null;
+}
+
+async function loadJSON(name) {
+    const raw = asset(name);
+
+    if (raw !== null && raw !== "") {
+        return JSON.parse(raw);
+    }
+
+    const response = await fetch(name);
+    if (!response.ok) {
+        throw new Error("Cannot load " + name);
+    }
+    return response.json();
+}
+
+async function init() {
+    try {
+        DB = await loadJSON("content.json");
+        ROUTINE = await loadJSON("routine.json");
+        RESOURCES = await loadJSON("resources.json");
+
+        renderSubjects();
+        renderExams();
+        renderRoutine();
+        renderResources();
+        renderProgress();
+        updateConnection();
+
+        window.addEventListener("online",updateConnection);
+        window.addEventListener("offline",updateConnection);
+
+    } catch(error) {
+        console.error(error);
+        document.body.innerHTML =
+            `<div style="color:#ff7777;padding:25px">
+              <h2>DATABASE ERROR</h2>
+              <p>${escapeHTML(error.message)}</p>
+              <p>Check all JSON files inside assets.</p>
+            </div>`;
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g,c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[c]));
+}
+
 function showPage(id) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
+    document.querySelectorAll(".page").forEach(p =>
+        p.classList.remove("active")
+    );
 
     $(id).classList.add("active");
-    window.scrollTo(0, 0);
+    window.scrollTo(0,0);
 
-    if (id === "library") renderProgress();
+    if(id === "library") renderProgress();
 }
 
 function renderSubjects() {
-    $("subjectGrid").innerHTML = subjects.map(s => `
-        <button onclick="openSubject('${s}')">
-            ${DB[s].symbol}<br>${s.toUpperCase()}
-        </button>
-    `).join("");
-
-    $("allSubjects").innerHTML = subjects.map(s => `
+    const html = SUBJECTS.map(s => {
+        const count = DB[s].chapters.length;
+        return `
         <button class="subject" onclick="openSubject('${s}')">
-            <b>${DB[s].symbol} ${s.toUpperCase()}</b>
-            <small>${DB[s].chapters.length} starter chapters</small>
-        </button>
-    `).join("");
+            <b>${escapeHTML(DB[s].symbol)} / ${s.toUpperCase()}</b>
+            <small>${count} currently included chapters</small>
+        </button>`;
+    }).join("");
+
+    $("subjectGrid").innerHTML = html;
+    $("allSubjects").innerHTML = html;
 }
 
 function openSubject(s) {
     currentSubject = s;
+    const chapters = DB[s].chapters;
 
     $("chapterContent").innerHTML = `
         <h1>${s.toUpperCase()}</h1>
-        <p>CLASS XI CHAPTER DATABASE</p>
-        ${DB[s].chapters.map((c,i) => `
-            <button class="chapter" onclick="openChapter(${i})">
-                CHAPTER ${i+1}<br>
-                <b>${c.title}</b><br>
-                <small>${c.topic}</small>
+        <p>CLASS XI / S3 LEARNING MODULE</p>
+        ${chapters.map((c,i) => `
+            <button class="chapter"
+                onclick="openChapter(${i})">
+                <small>CHAPTER ${i+1} / ${escapeHTML(c.section || s)}</small>
+                <br><b>${escapeHTML(c.title)}</b>
+                <br><small>${isDone(s,i) ? "COMPLETED" : "NOT COMPLETED"}</small>
             </button>
         `).join("")}
     `;
@@ -132,35 +146,37 @@ function openSubject(s) {
     showPage("chapters");
 }
 
+function isDone(s,i) {
+    return read("done_"+s+"_"+i) === "1";
+}
+
 function openChapter(i) {
     currentChapter = i;
     const c = DB[currentSubject].chapters[i];
 
     $("lessonContent").innerHTML = `
-        <h1>${c.title}</h1>
-        <p>${c.topic}</p>
+        <h1>${escapeHTML(c.title)}</h1>
+        <p>${escapeHTML(currentSubject)} / CHAPTER ${i+1}</p>
 
         <article class="lesson">
-            <h3>CORE LESSON</h3>
-            <p>${c.lesson}</p>
+            <h3>LEARNING MATERIAL</h3>
+            <p>${escapeHTML(c.lesson)}</p>
 
-            <h3>KEY TERMS / कठिन शब्द</h3>
-
-            ${c.terms.map(t => `
+            <h3>DIFFICULT WORDS / कठिन शब्द</h3>
+            ${(c.terms || []).map(t => `
                 <div class="definition">
-                    <span class="term">${t[0]}</span><br>
-                    ${t[1]}
+                    <span class="term">${escapeHTML(t[0])}</span>
+                    <br>${escapeHTML(t[1])}
                 </div>
             `).join("")}
 
-            <button class="wide"
-                onclick="completeLesson()">
-                MARK AS COMPLETED
+            <button class="wide" onclick="completeLesson()">
+                MARK LESSON COMPLETED
             </button>
 
             <button class="wide"
                 onclick="startQuiz('${currentSubject}',${i})">
-                START CHAPTER QUIZ
+                START COMPLETE CHAPTER TEST
             </button>
         </article>
     `;
@@ -169,26 +185,23 @@ function openChapter(i) {
 }
 
 function completeLesson() {
-    save(
-        "done_" + currentSubject + "_" + currentChapter,
-        1
-    );
-
-    alert("Lesson completed. Progress saved.");
+    save("done_"+currentSubject+"_"+currentChapter,"1");
+    alert("Lesson progress saved.");
+    renderProgress();
 }
 
-function startQuiz(subject, chapter) {
+function startQuiz(subject,chapter) {
     currentSubject = subject;
     currentChapter = chapter;
+    questions = DB[subject].chapters[chapter].questions || [];
 
-    questions = DB[subject].chapters[chapter].quiz;
     questionIndex = 0;
     score = 0;
+    answered = 0;
 
     $("quizArea").innerHTML = `
         <div class="panel">
-            <h2>${subject.toUpperCase()} EXAM</h2>
-            <p>${DB[subject].chapters[chapter].title}</p>
+            <h2>${escapeHTML(subject)} / CHAPTER EXAM</h2>
             <div id="questionSlot"></div>
         </div>
     `;
@@ -198,90 +211,128 @@ function startQuiz(subject, chapter) {
 }
 
 function showQuestion() {
-    if (questionIndex >= questions.length) {
+    if(questionIndex >= questions.length) {
         finishQuiz();
         return;
     }
 
     const q = questions[questionIndex];
+    const type = q.type || "MCQ";
+
+    let answerUI = "";
+
+    if(type === "MCQ") {
+        answerUI = q.options.map((option,i) => `
+            <label>
+                <input type="radio" name="answer" value="${i}">
+                ${escapeHTML(option)}
+            </label>
+        `).join("");
+    } else {
+        answerUI = `
+            <p>Write your answer in your notebook, then compare it with the model answer.</p>
+            <button class="wide" onclick="revealAnswer()">
+                REVEAL MODEL ANSWER
+            </button>
+            <div id="modelAnswer"></div>
+        `;
+    }
 
     $("questionSlot").innerHTML = `
         <div class="question">
             <small>
-                QUESTION ${questionIndex+1}
-                / ${questions.length}
+                ${escapeHTML(type)} QUESTION
+                ${questionIndex+1} / ${questions.length}
             </small>
 
-            <h3>${q.q}</h3>
-
-            ${q.o.map((option,i) => `
-                <label>
-                    <input type="radio"
-                        name="answer" value="${i}">
-                    ${option}
-                </label>
-            `).join("")}
-
-            <button class="wide" onclick="submitAnswer()">
-                SUBMIT ANSWER
-            </button>
+            <h3>${escapeHTML(q.q)}</h3>
+            ${answerUI}
+            ${type === "MCQ" ? `
+                <button class="wide" onclick="submitMCQ()">
+                    SUBMIT ANSWER
+                </button>
+            ` : ""}
         </div>
     `;
 }
 
-function submitAnswer() {
+function submitMCQ() {
     const selected = document.querySelector(
         'input[name="answer"]:checked'
     );
 
-    if (!selected) {
-        alert("Please select an answer.");
+    if(!selected) {
+        alert("Select an answer first.");
         return;
     }
 
     const q = questions[questionIndex];
-    const correct = Number(selected.value) === q.a;
+    const correct = Number(selected.value) === Number(q.answer);
 
-    if (correct) score++;
+    if(correct) score++;
+    answered++;
 
     $("questionSlot").innerHTML = `
         <div class="question">
-            <h2 style="color:${correct ? '#45f3a3' : '#ff987f'}">
-                ${correct ? "CORRECT ANSWER" : "INCORRECT ANSWER"}
+            <h2 style="color:${correct ? '#45f3a3' : '#ff7777'}">
+                ${correct ? "CORRECT" : "INCORRECT"}
             </h2>
-
-            <p>${q.why}</p>
-
-            <button class="wide" onclick="
-                questionIndex++;
-                showQuestion();
-            ">
-                ${questionIndex+1 === questions.length
-                    ? "VIEW RESULT"
-                    : "NEXT QUESTION"}
+            <p>${escapeHTML(q.why || "")}</p>
+            <button class="wide" onclick="nextQuestion()">
+                NEXT QUESTION
             </button>
         </div>
     `;
 }
 
-function finishQuiz() {
-    const percent = Math.round(
-        score / questions.length * 100
-    );
+function revealAnswer() {
+    const q = questions[questionIndex];
 
-    save("last_score", percent);
-    save("attempts", read("attempts") + 1);
+    $("modelAnswer").innerHTML = `
+        <div class="definition">
+            <b>MODEL ANSWER</b>
+            <p>${escapeHTML(q.answer || "No answer available.")}</p>
+        </div>
+
+        <p>Compare your answer with the model answer.</p>
+
+        <button onclick="selfMark(true)">I UNDERSTOOD</button>
+        <button onclick="selfMark(false)">NEED MORE REVISION</button>
+    `;
+}
+
+function selfMark(understood) {
+    if(understood) score++;
+    answered++;
+    nextQuestion();
+}
+
+function nextQuestion() {
+    questionIndex++;
+    showQuestion();
+}
+
+function finishQuiz() {
+    const percent = questions.length
+        ? Math.round(score/questions.length*100)
+        : 0;
+
+    const attempts = Number(read("attempts") || 0)+1;
+
+    save("attempts",attempts);
+    save("last_score",percent);
+    save("score_"+currentSubject+"_"+currentChapter,percent);
 
     $("quizArea").innerHTML = `
         <div class="panel">
             <h1>EXAM COMPLETED</h1>
-            <h2>${score} / ${questions.length}</h2>
-            <h1>${percent}%</h1>
-            <p>Review your answers and study again.</p>
-
+            <div class="result">${score} / ${questions.length}</div>
+            <h2>${percent}%</h2>
+            <p>Correct or self-marked answers: ${answered}</p>
+            <p>Review difficult questions before the next attempt.</p>
             <button class="wide"
-                onclick="openSubject(currentSubject)">
-                BACK TO CHAPTERS
+                onclick="openSubject('${currentSubject}')">
+                RETURN TO CHAPTERS
             </button>
         </div>
     `;
@@ -289,66 +340,122 @@ function finishQuiz() {
     renderProgress();
 }
 
-function renderExam() {
-    $("examSubjects").innerHTML = subjects.map(s => `
-        <button class="subject"
-            onclick="openExamSubject('${s}')">
-            ${s.toUpperCase()} QUIZ
+function renderExams() {
+    $("examSubjects").innerHTML = SUBJECTS.map(s => `
+        <button class="subject" onclick="openExamSubject('${s}')">
+            ${s.toUpperCase()} EXAM
         </button>
     `).join("");
 }
 
 function openExamSubject(s) {
-    currentSubject = s;
-
     $("quizArea").innerHTML = `
         <div class="panel">
-            <h2>${s.toUpperCase()} QUIZZES</h2>
-
+            <h2>${s.toUpperCase()} TESTS</h2>
             ${DB[s].chapters.map((c,i) => `
                 <button class="wide"
                     onclick="startQuiz('${s}',${i})">
-                    ${c.title} - START
+                    ${escapeHTML(c.title)}
                 </button>
             `).join("")}
         </div>
     `;
 }
 
-function renderProgress() {
-    let completed = 0;
+function renderRoutine() {
+    const days = Object.keys(ROUTINE.days || {});
 
-    subjects.forEach(s => {
+    $("routineContent").innerHTML = days.map(day => `
+        <div class="panel">
+            <h2>${day.toUpperCase()}</h2>
+            ${(ROUTINE.days[day] || []).map((p,i) => `
+                <div class="definition">
+                    <small>${escapeHTML(ROUTINE.periods[i] || "")}</small>
+                    <br><b>${escapeHTML(p.subject)}</b>
+                    <br><small>${escapeHTML(p.teacher || "")}</small>
+                </div>
+            `).join("")}
+        </div>
+    `).join("");
+}
+
+function renderResources() {
+    $("resourceContent").innerHTML =
+        (RESOURCES.items || []).map(r => `
+            <div class="panel">
+                <h3>${escapeHTML(r.title)}</h3>
+                <p>${escapeHTML(r.description)}</p>
+                <button class="wide"
+                    onclick="openExternal('${r.url}')">
+                    OPEN OFFICIAL SOURCE
+                </button>
+            </div>
+        `).join("");
+}
+
+function renderProgress() {
+    let total = 0;
+    let done = 0;
+
+    SUBJECTS.forEach(s => {
         DB[s].chapters.forEach((c,i) => {
-            completed += read("done_" + s + "_" + i);
+            total++;
+            if(isDone(s,i)) done++;
         });
     });
 
+    const attempts = Number(read("attempts") || 0);
+
+    $("doneCount").textContent = done;
+    $("attemptCount").textContent = attempts;
+
     $("progressList").innerHTML = `
         <div class="panel">
-            <h2>YOUR LEARNING PROGRESS</h2>
-            <h1>${completed} COMPLETED</h1>
-            <p>Quiz attempts: ${read("attempts")}</p>
-            <p>Last quiz score: ${read("last_score")}%</p>
+            <h2>LEARNING RECORD</h2>
+            <h1>${done} / ${total}</h1>
+            <p>Completed chapters in the currently installed database.</p>
+            <p>Quiz attempts: ${attempts}</p>
+            <p>Last quiz score: ${read("last_score") || 0}%</p>
+            <p>Completion: ${total ? Math.round(done/total*100) : 0}%</p>
         </div>
     `;
 }
 
-function openChatGPT() {
-    SamNative.openUrl("https://chatgpt.com/");
+function openExternal(url) {
+    if(window.SamNative) {
+        SamNative.openUrl(url);
+    } else {
+        window.open(url,"_blank");
+    }
 }
 
-function openYouTube() {
-    SamNative.openUrl("https://www.youtube.com/");
+function downloadResource(url,filename) {
+    if(window.SamNative) {
+        SamNative.download(url,filename);
+    } else {
+        alert("Download is available in the Android application.");
+    }
+}
+
+function updateConnection() {
+    $("connection").textContent =
+        navigator.onLine ? "ONLINE" : "OFFLINE MODE";
 }
 
 window.samGoBack = function() {
     const id = document.querySelector(".page.active").id;
 
-    if (id === "lesson") showPage("chapters");
-    else if (id === "chapters") showPage("subjects");
-    else showPage("home");
+    const previous = {
+        lesson:"chapters",
+        chapters:"subjects",
+        subjects:"home",
+        exam:"home",
+        routine:"home",
+        resources:"home",
+        library:"home"
+    };
+
+    showPage(previous[id] || "home");
 };
 
 init();
-          

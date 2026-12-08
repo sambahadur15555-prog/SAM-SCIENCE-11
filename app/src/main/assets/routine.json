@@ -1,0 +1,74 @@
+
+{
+  "title": "CLASS XI S3",
+  "academicYear": "2083",
+  "effectiveFrom": "30 Kartik 2083",
+  "periods": [
+    "11:15-11:55",
+    "11:55-12:35",
+    "12:35-1:15",
+    "1:15-1:55",
+    "1:55-2:35",
+    "2:35-3:15",
+    "3:15-3:55",
+    "3:55-4:35",
+    "4:35-5:15"
+  ],
+  "days": {
+    "Monday": [
+      {"subject":"Nepali","teacher":"KP"},
+      {"subject":"Physics","teacher":"UI"},
+      {"subject":"Integrated Physics/Biology","teacher":"UI + KP"},
+      {"subject":"Integrated Physics/Biology","teacher":"UI + KP"},
+      {"subject":"BREAK"},
+      {"subject":"Physics","teacher":"PG"},
+      {"subject":"Chemistry","teacher":"BDB"},
+      {"subject":"Mathematics","teacher":"KM"},
+      {"subject":"Physics","teacher":"KP"}
+    ],
+    "Tuesday": [
+      {"subject":"Mathematics","teacher":"SB"},
+      {"subject":"Botany","teacher":"HB"},
+      {"subject":"Chemistry","teacher":"AT"},
+      {"subject":"English","teacher":"SR"},
+      {"subject":"BREAK"},
+      {"subject":"Integrated Physics/Chemistry","teacher":"UI + KP + NB + AT"},
+      {"subject":"Integrated Physics/Chemistry","teacher":"UI + KP + NB + AT"},
+      {"subject":"Chemistry","teacher":"NB"},
+      {"subject":"Physics","teacher":"PG"}
+    ],
+    "Wednesday": [
+      {"subject":"English","teacher":"SR"},
+      {"subject":"Zoology","teacher":"BR"},
+      {"subject":"Botany","teacher":"HB"},
+      {"subject":"Botany","teacher":"HB"},
+      {"subject":"BREAK"},
+      {"subject":"Nepali","teacher":"KP"},
+      {"subject":"Mathematics","teacher":"RLS"},
+      {"subject":"Chemistry","teacher":"CRN"},
+      {"subject":"Physics","teacher":"UI"}
+    ],
+    "Thursday": [
+      {"subject":"Mathematics","teacher":"SB"},
+      {"subject":"Mathematics","teacher":"JA"},
+      {"subject":"Nepali","teacher":"KP"},
+      {"subject":"Chemistry","teacher":"AT"},
+      {"subject":"BREAK"},
+      {"subject":"English","teacher":"SR"},
+      {"subject":"Physics","teacher":"MN"},
+      {"subject":"Zoology","teacher":"BR"},
+      {"subject":"Chemistry","teacher":"BDB"}
+    ],
+    "Friday": [
+      {"subject":"Mathematics","teacher":"SB"},
+      {"subject":"Physics","teacher":"MN"},
+      {"subject":"Integrated Chemistry/Biology","teacher":"NT + AT"},
+      {"subject":"Integrated Chemistry/Biology","teacher":"NT + AT"},
+      {"subject":"BREAK"},
+      {"subject":"English","teacher":"SR"},
+      {"subject":"Chemistry","teacher":"NB"},
+      {"subject":"Zoology","teacher":"BR"},
+      {"subject":"Mathematics","teacher":"KM"}
+    ]
+  }
+  }

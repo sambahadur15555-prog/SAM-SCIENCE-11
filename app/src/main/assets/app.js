@@ -50,19 +50,31 @@ function asset(name) {
     return null;
 }
 
+
 async function loadJSON(name) {
-    const raw = asset(name);
+    try {
+        if (!window.SamNative) {
+            throw new Error(
+                "Android database bridge missing. Update MainActivity.java."
+            );
+        }
 
-    if (raw !== null && raw !== "") {
+        const raw = window.SamNative.getAsset(name);
+
+        if (!raw || !raw.trim()) {
+            throw new Error(
+                "Missing asset: app/src/main/assets/" + name
+            );
+        }
+
         return JSON.parse(raw);
-    }
 
-    const response = await fetch(name);
-    if (!response.ok) {
-        throw new Error("Cannot load " + name);
+    } catch (error) {
+        console.error("DATABASE FILE ERROR:", name, error);
+        throw new Error(name + " : " + error.message);
     }
-    return response.json();
 }
+
 
 async function init() {
     try {

@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
@@ -11,81 +12,102 @@
 <body>
 
 <header>
-  <div class="logo">SAM SCIENCE <span>LAB X</span></div>
-  <small>CLASS XI // SCIENCE TERMINAL</small>
+  <div class="brand">SAM SCIENCE <span>LAB X</span></div>
+  <div class="sub">CLASS XI / S3 SCIENCE TERMINAL</div>
+  <div class="status">
+    <span id="connection">CHECKING CONNECTION</span>
+    <span>2083 / NEPAL</span>
+  </div>
 </header>
 
 <main>
-<section id="home" class="page">
+
+<section id="home" class="page active">
   <div class="hero">
-    <small>WELCOME TO YOUR SCIENCE LAB</small>
-    <h1>LEARN.<br><span>EXPLORE.</span><br>DISCOVER.</h1>
-    <p>Class XI Science Learning System</p>
-    <button onclick="showPage('subjects')">
-      OPEN SUBJECTS
+    <div class="eyebrow">STUDENT LEARNING TERMINAL</div>
+    <h1>SCIENCE<br><span>COMMAND</span><br>CENTRE</h1>
+    <p>Six subjects. One learning environment.</p>
+    <button class="primary" onclick="showPage('subjects')">
+      INITIALIZE LEARNING
     </button>
   </div>
 
-  <h2>MAIN SUBJECTS</h2>
+  <div class="stats">
+    <div class="panel">
+      <small>LESSONS DONE</small>
+      <h2 id="doneCount">0</h2>
+    </div>
+    <div class="panel">
+      <small>QUIZ ATTEMPTS</small>
+      <h2 id="attemptCount">0</h2>
+    </div>
+  </div>
+
+  <h2>SUBJECT MODULES</h2>
   <div id="subjectGrid" class="grid"></div>
 
   <h2>QUICK ACCESS</h2>
   <div class="grid">
-    <button onclick="showPage('exam')">QUIZ CENTRE</button>
-    <button onclick="showPage('library')">MY LIBRARY</button>
-    <button onclick="openChatGPT()">ASK CHATGPT</button>
-    <button onclick="openYouTube()">YOUTUBE</button>
+    <button onclick="showPage('exam')">EXAM CENTRE</button>
+    <button onclick="showPage('routine')">COLLEGE ROUTINE</button>
+    <button onclick="showPage('library')">OFFLINE LIBRARY</button>
+    <button onclick="showPage('resources')">CDC / NEB RESOURCES</button>
+    <button onclick="openExternal('https://chatgpt.com/')">ASK CHATGPT</button>
+    <button onclick="openExternal('https://www.youtube.com/')">YOUTUBE</button>
   </div>
 </section>
 
 <section id="subjects" class="page">
-  <button class="back" onclick="showPage('home')">
-    ← HOME
-  </button>
+  <button class="back" onclick="showPage('home')">← HOME</button>
   <h1>SUBJECT DATABASE</h1>
   <div id="allSubjects"></div>
 </section>
 
 <section id="chapters" class="page">
-  <button class="back" onclick="showPage('subjects')">
-    ← SUBJECTS
-  </button>
+  <button class="back" onclick="showPage('subjects')">← SUBJECTS</button>
   <div id="chapterContent"></div>
 </section>
 
 <section id="lesson" class="page">
-  <button class="back" onclick="showPage('chapters')">
-    ← CHAPTERS
-  </button>
+  <button class="back" onclick="showPage('chapters')">← CHAPTERS</button>
   <div id="lessonContent"></div>
 </section>
 
 <section id="exam" class="page">
-  <button class="back" onclick="showPage('home')">
-    ← HOME
-  </button>
+  <button class="back" onclick="showPage('home')">← HOME</button>
   <h1>EXAM CENTRE</h1>
   <div id="examSubjects"></div>
   <div id="quizArea"></div>
 </section>
 
+<section id="routine" class="page">
+  <button class="back" onclick="showPage('home')">← HOME</button>
+  <h1>MY COLLEGE ROUTINE</h1>
+  <div id="routineContent"></div>
+</section>
+
+<section id="resources" class="page">
+  <button class="back" onclick="showPage('home')">← HOME</button>
+  <h1>CDC / NEB LIBRARY</h1>
+  <div id="resourceContent"></div>
+</section>
+
 <section id="library" class="page">
-  <button class="back" onclick="showPage('home')">
-    ← HOME
-  </button>
-  <h1>MY LIBRARY</h1>
+  <button class="back" onclick="showPage('home')">← HOME</button>
+  <h1>MY LEARNING RECORD</h1>
   <div id="progressList"></div>
 </section>
+
 </main>
 
 <nav>
   <button onclick="showPage('home')">HOME</button>
-  <button onclick="showPage('subjects')">SUBJECTS</button>
+  <button onclick="showPage('subjects')">STUDY</button>
   <button onclick="showPage('exam')">EXAM</button>
+  <button onclick="showPage('routine')">ROUTINE</button>
   <button onclick="showPage('library')">LIBRARY</button>
 </nav>
 
 <script src="app.js"></script>
 </body>
-      </html>
-  
+</html>

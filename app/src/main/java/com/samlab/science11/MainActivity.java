@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
                 return false;
             }
         });
-
+web.addJavascriptInterface(new Bridge(), "SamNative");
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
     }

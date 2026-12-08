@@ -14,6 +14,14 @@ import android.widget.Toast;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.content.Context;
+import android.content.ContentValues;
+import android.database.Cursor;
+import android.content.res.AssetManager;
+
+import java.io.InputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends Activity {
 
@@ -37,7 +45,6 @@ public class MainActivity extends Activity {
         web.getSettings().setAllowFileAccess(true);
 
         web.addJavascriptInterface(new Bridge(), "SamNative");
-
         web.setWebChromeClient(new WebChromeClient());
 
         web.setWebViewClient(new WebViewClient() {
@@ -58,19 +65,33 @@ public class MainActivity extends Activity {
         web.loadUrl("file:///android_asset/index.html");
     }
 
-    void openExternal(String url) {
-        try {
-            Intent intent = new Intent(
-                Intent.ACTION_VIEW, Uri.parse(url));
-            startActivity(intent);
-        } catch (Exception e) {
-            Toast.makeText(this,
-                "Unable to open link",
-                Toast.LENGTH_SHORT).show();
-        }
-    }
-
     public class Bridge {
+
+        @JavascriptInterface
+        public String getContent() {
+            try {
+                AssetManager assets = getAssets();
+                InputStream input =
+                    assets.open("content.json");
+
+                ByteArrayOutputStream output =
+                    new ByteArrayOutputStream();
+
+                byte[] buffer = new byte[4096];
+                int length;
+
+                while ((length = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, length);
+                }
+
+                input.close();
+
+                return output.toString("UTF-8");
+
+            } catch (IOException e) {
+                return "";
+            }
+        }
 
         @JavascriptInterface
         public void save(String key, int value) {
@@ -92,11 +113,28 @@ public class MainActivity extends Activity {
         }
     }
 
+    void openExternal(String url) {
+        try {
+            Intent intent = new Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse(url)
+            );
+            startActivity(intent);
+
+        } catch (Exception e) {
+            Toast.makeText(this,
+                "Unable to open link",
+                Toast.LENGTH_SHORT).show();
+        }
+    }
+
     @Override
     public void onBackPressed() {
         if (web != null) {
             web.evaluateJavascript(
-                "window.samGoBack && window.samGoBack()", null);
+                "window.samGoBack && window.samGoBack()",
+                null
+            );
         } else {
             super.onBackPressed();
         }
@@ -113,31 +151,38 @@ public class MainActivity extends Activity {
             db.execSQL(
                 "CREATE TABLE progress (" +
                 "k TEXT PRIMARY KEY, " +
-                "v INTEGER NOT NULL)");
+                "v INTEGER NOT NULL)"
+            );
         }
 
         @Override
         public void onUpgrade(
-            SQLiteDatabase db, int oldVersion, int newVersion) {
+            SQLiteDatabase db,
+            int oldVersion,
+            int newVersion) {
         }
 
-        synchronized void saveValue(String key, int value) {
-            android.content.ContentValues cv =
-                new android.content.ContentValues();
+        synchronized void saveValue(
+            String key, int value) {
 
+            ContentValues cv = new ContentValues();
             cv.put("k", key);
             cv.put("v", value);
 
             getWritableDatabase().insertWithOnConflict(
-                "progress", null, cv,
-                SQLiteDatabase.CONFLICT_REPLACE);
+                "progress",
+                null,
+                cv,
+                SQLiteDatabase.CONFLICT_REPLACE
+            );
         }
 
         synchronized int loadValue(String key) {
-            android.database.Cursor c =
-                getReadableDatabase().rawQuery(
-                    "SELECT v FROM progress WHERE k=?",
-                    new String[]{key});
+
+            Cursor c = getReadableDatabase().rawQuery(
+                "SELECT v FROM progress WHERE k=?",
+                new String[]{key}
+            );
 
             try {
                 return c.moveToFirst() ? c.getInt(0) : 0;

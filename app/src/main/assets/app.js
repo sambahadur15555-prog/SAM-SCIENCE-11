@@ -17,21 +17,53 @@ const subjects = [
 
 const $ = id => document.getElementById(id);
 
+
 async function init() {
     try {
-        const response = await fetch("content.json");
-        if (!response.ok) throw new Error("Content unavailable");
+        let rawData;
 
-        DB = await response.json();
+        if (window.SamNative) {
+            rawData = SamNative.getContent();
+        } else {
+            const response = await fetch("content.json");
+
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+
+            rawData = await response.text();
+        }
+
+        if (!rawData) {
+            throw new Error("Empty learning database");
+        }
+
+        DB = JSON.parse(rawData);
+
         renderSubjects();
         renderExam();
         renderProgress();
 
+        console.log("SAM SCIENCE DATABASE LOADED");
+
     } catch (error) {
-        document.body.innerHTML =
-            "<h2 style='color:red;padding:20px'>Unable to load learning database.</h2>";
+        console.error("Database error:", error);
+
+        document.body.innerHTML = `
+            <div style="
+                background:#050c0f;
+                color:#ff7777;
+                padding:25px;
+                font-family:Arial;
+            ">
+                <h2>DATABASE ERROR</h2>
+                <p>${String(error.message)}</p>
+                <p>Check content.json and rebuild the APK.</p>
+            </div>
+        `;
     }
 }
+
 
 function save(key, value) {
     try {

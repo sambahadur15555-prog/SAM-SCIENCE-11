@@ -1,9 +1,8 @@
 
 {
-  "title": "CLASS XI S3",
-  "academicYear": "2083",
-  "effectiveFrom": "30 Kartik 2083",
-  "periods": [
+  "title":"CLASS XI S3",
+  "academicYear":"2083",
+  "periods":[
     "11:15-11:55",
     "11:55-12:35",
     "12:35-1:15",
@@ -14,8 +13,8 @@
     "3:55-4:35",
     "4:35-5:15"
   ],
-  "days": {
-    "Monday": [
+  "days":{
+    "Monday":[
       {"subject":"Nepali","teacher":"KP"},
       {"subject":"Physics","teacher":"UI"},
       {"subject":"Integrated Physics/Biology","teacher":"UI + KP"},
@@ -26,7 +25,7 @@
       {"subject":"Mathematics","teacher":"KM"},
       {"subject":"Physics","teacher":"KP"}
     ],
-    "Tuesday": [
+    "Tuesday":[
       {"subject":"Mathematics","teacher":"SB"},
       {"subject":"Botany","teacher":"HB"},
       {"subject":"Chemistry","teacher":"AT"},
@@ -37,7 +36,7 @@
       {"subject":"Chemistry","teacher":"NB"},
       {"subject":"Physics","teacher":"PG"}
     ],
-    "Wednesday": [
+    "Wednesday":[
       {"subject":"English","teacher":"SR"},
       {"subject":"Zoology","teacher":"BR"},
       {"subject":"Botany","teacher":"HB"},
@@ -48,7 +47,7 @@
       {"subject":"Chemistry","teacher":"CRN"},
       {"subject":"Physics","teacher":"UI"}
     ],
-    "Thursday": [
+    "Thursday":[
       {"subject":"Mathematics","teacher":"SB"},
       {"subject":"Mathematics","teacher":"JA"},
       {"subject":"Nepali","teacher":"KP"},
@@ -59,7 +58,7 @@
       {"subject":"Zoology","teacher":"BR"},
       {"subject":"Chemistry","teacher":"BDB"}
     ],
-    "Friday": [
+    "Friday":[
       {"subject":"Mathematics","teacher":"SB"},
       {"subject":"Physics","teacher":"MN"},
       {"subject":"Integrated Chemistry/Biology","teacher":"NT + AT"},
@@ -71,4 +70,4 @@
       {"subject":"Mathematics","teacher":"KM"}
     ]
   }
-  }
+}

@@ -1,0 +1,70 @@
+
+{
+  "items": [
+    {
+      "title": "CDC Official Library",
+      "description": "Official Curriculum Development Centre library.",
+      "url": "https://lib.moecdc.gov.np/catalog/"
+    },
+    {
+      "title": "CDC E-Library",
+      "description": "Digital educational books and resources.",
+      "url": "https://lib.moecdc.gov.np/elibrary/"
+    },
+    {
+      "title": "CDC Curriculum",
+      "description": "Official curriculum and learning materials.",
+      "url": "https://moecdc.gov.np/"
+    },
+    {
+      "title": "NEB Official Website",
+      "description": "National Examination Board.",
+      "url": "https://neb.gov.np/"
+    },
+    {
+      "title": "NEB Model Questions",
+      "description": "Examination information and model question resources.",
+      "url": "https://neb.gov.np/"
+    },
+    {
+      "title": "Biology Learning Videos",
+      "description": "Biology educational videos.",
+      "url": "https://www.youtube.com/results?search_query=class+11+biology+NEB+Nepal"
+    },
+    {
+      "title": "Physics Learning Videos",
+      "description": "Class XI Physics educational videos.",
+      "url": "https://www.youtube.com/results?search_query=class+11+physics+NEB+Nepal"
+    },
+    {
+      "title": "Chemistry Learning Videos",
+      "description": "Class XI Chemistry educational videos.",
+      "url": "https://www.youtube.com/results?search_query=class+11+chemistry+NEB+Nepal"
+    },
+    {
+      "title": "Mathematics Learning Videos",
+      "description": "Class XI Mathematics educational videos.",
+      "url": "https://www.youtube.com/results?search_query=class+11+mathematics+NEB+Nepal"
+    },
+    {
+      "title": "English Learning",
+      "description": "Class XI English learning resources.",
+      "url": "https://www.youtube.com/results?search_query=class+11+english+NEB+Nepal"
+    },
+    {
+      "title": "Nepali Learning",
+      "description": "Class XI Nepali learning resources.",
+      "url": "https://www.youtube.com/results?search_query=class+11+nepali+NEB+Nepal"
+    },
+    {
+      "title": "ChatGPT Study Assistant",
+      "description": "Ask questions about difficult lessons.",
+      "url": "https://chatgpt.com/"
+    },
+    {
+      "title": "YouTube",
+      "description": "Watch educational videos.",
+      "url": "https://www.youtube.com/"
+    }
+  ]
+    }

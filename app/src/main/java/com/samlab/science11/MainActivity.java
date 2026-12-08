@@ -65,31 +65,33 @@ web.addJavascriptInterface(new Bridge(), "SamNative");
     public class Bridge {
 
         @JavascriptInterface
-        public String getAsset(String name) {
-            if (name == null ||
-                name.contains("..") ||
-                name.contains("/") ||
-                name.contains("\\")) {
-                return "";
-            }
+public String getAsset(String name) {
+    if (name == null ||
+        name.contains("..") ||
+        name.contains("/") ||
+        name.contains("\\")) {
+        return "";
+    }
 
-            try (InputStream input = getAssets().open(name);
-                 ByteArrayOutputStream output =
-                    new ByteArrayOutputStream()) {
+    try (InputStream in = getAssets().open(name);
+         ByteArrayOutputStream out =
+             new ByteArrayOutputStream()) {
 
-                byte[] buffer = new byte[4096];
-                int n;
+        byte[] buffer = new byte[4096];
+        int n;
 
-                while ((n = input.read(buffer)) != -1) {
-                    output.write(buffer, 0, n);
-                }
-
-                return output.toString("UTF-8");
-
-            } catch (Exception e) {
-                return "";
-            }
+        while ((n = in.read(buffer)) != -1) {
+            out.write(buffer, 0, n);
         }
+
+        return out.toString("UTF-8");
+
+    } catch (Exception e) {
+        android.util.Log.e("SAM_DATABASE",
+            "Cannot load asset: " + name, e);
+        return "";
+    }
+}
 
         @JavascriptInterface
         public void save(String key, String value) {
